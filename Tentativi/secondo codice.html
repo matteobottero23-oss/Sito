@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102A43">
+<meta name="description" content="Matteo Bottero, fisioterapista a Roma.">
+<title>Matteo Bottero | Fisioterapista a Roma</title>
+
+<style>
+:root {
+  --navy: #102A43;
+  --celeste: #CAEBFF;
+  --bianco: #FFFFFF;
+  --grigio: #607589;
+  --sfondo: #F3F9FC;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: white;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  width: 90%;
+  margin: auto;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e9f0f5;
+}
+
+.navbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #779bb4;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: #294d6a;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg, #f2faff, var(--celeste));
+  padding: 90px 0;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: #5684a1;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 480px;
+  color: var(--grigio);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.hero-image {
+  height: 380px;
+  border-radius: 180px 180px 12px 12px;
+  overflow: hidden;
+}
+
+.hero-image img,
+.service-card img,
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+section { padding: 85px 0; }
+
+.section-title {
+  font-size: 36px;
+  margin: 12px 0 18px;
+}
+
+.description {
+  color: var(--grigio);
+  max-width: 700px;
+  font-size: 15px;
+}
+
+/* SERVIZI */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.service-card {
+  border: 1px solid #e5edf3;
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #102a4315;
+}
+
+.service-card img {
+  height: 190px;
+}
+
+.service-content {
+  padding: 25px;
+}
+
+.service-icon {
+  background: var(--celeste);
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 13px;
+  color: var(--grigio);
+}
+
+/* CHI SONO */
+
+.about {
+  background: var(--sfondo);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-photo {
+  height: 420px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qualification {
+  background: white;
+  padding: 20px;
+  margin-top: 25px;
+  border-left: 4px solid #8bc9ec;
+  font-size: 14px;
+  color: var(--grigio);
+}
+
+/* PERCORSO */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.step {
+  border-top: 3px solid var(--celeste);
+  padding-top: 20px;
+}
+
+.step-number {
+  color: #6596b4;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.step h3 {
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.step p {
+  color: var(--grigio);
+  font-size: 13px;
+}
+
+/* CONTATTI */
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact .eyebrow { color: var(--celeste); }
+
+.contact h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.contact p {
+  color: #d1e2ee;
+  margin: 0 auto 28px;
+  max-width: 550px;
+}
+
+.contact .btn {
+  background: var(--celeste);
+  color: var(--navy);
+}
+
+footer {
+  padding: 25px 0;
+  font-size: 12px;
+  color: var(--grigio);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .navbar { min-height: 68px; }
+
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 25px;
+    gap: 22px;
+    box-shadow: 0 10px 20px #102a4310;
+  }
+
+  .nav-links.active { display: flex; }
+  .navbar > .btn { display: none; }
+
+  .hero { padding: 55px 0; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 280px;
+    width: 85%;
+    margin: auto;
+  }
+
+  h1 { font-size: 45px; }
+
+  section { padding: 60px 0; }
+  .section-title { font-size: 30px; }
+
+  .services-grid,
+  .about-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid { gap: 30px; }
+  .about-photo { height: 300px; }
+
+  .contact h2 { font-size: 30px; }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      DOTT. MATTEO BOTTERO
+      <small>FISIOTERAPISTA</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#percorso">Il percorso</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+
+    <a href="#contatti" class="btn">CONTATTAMI</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Apri menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div>
+      <div class="eyebrow">Fisioterapia · Riabilitazione · Salute </div>
+
+      <h1>
+        Ritrova il piacere di
+        <span style="color:#659cbd">muoverti.</span>
+      </h1>
+
+      <p>
+        Un percorso dedicato alla persona, alla salute
+        e al recupero del movimento. Ogni percorso parte
+        dall'ascolto e dalle esigenze individuali.
+      </p>
+
+      <a href="#contatti" class="btn">RICHIEDI INFORMAZIONI →</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="images/WhatsApp Image 2026-11-16 at 22.26.20.jpeg"
+        alt="Ambiente sanitario professionale">
+    </div>
+  </div>
+</section>
+
+<section id="servizi">
+  <div class="container">
+
+    <div class="eyebrow">Di cosa mi occupo</div>
+    <h2 class="section-title">Prendersi cura del movimento.</h2>
+
+    <p class="description">
+      Ogni persona ha una storia, esigenze e obiettivi differenti.
+      Attraverso un approccio personalizzato, la fisioterapia
+      accompagna il paziente nel recupero della funzionalità,
+      nella gestione del dolore e nel miglioramento del movimento.
+    </p>
+
+    <div class="services-grid">
+
+      <article class="service-card">
+        <img src="images/WhatsApp Image 2026-11-16 at 22.23.04.jpeg"
+          alt="Ambiente riabilitativo">
+
+        <div class="service-content">
+          <div class="service-icon">✧</div>
+          <h3>Riabilitazione</h3>
+          <p>
+            Percorsi riabilitativi personalizzati per accompagnare
+            il recupero dopo infortuni, interventi chirurgici
+            e problematiche muscolo-scheletriche.
+            Il lavoro è orientato al ripristino della funzionalità,
+            della forza e della mobilità, rispettando i tempi
+            e le necessità di ogni paziente.
+          </p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="images/WhatsApp Image 2026-11-16 at 21.57.45.jpeg"
+          alt="Esercizi di movimento">
+
+        <div class="service-content">
+          <div class="service-icon">◎</div>
+          <h3>Rieducazione posturale</h3>
+          <p>
+            Un percorso finalizzato a migliorare la consapevolezza
+            corporea, la mobilità e l'organizzazione del movimento.
+            Attraverso esercizi mirati e un lavoro individualizzato,
+            si lavora sull'equilibrio muscolare e sulla gestione
+            delle tensioni e delle abitudini posturali.
+          </p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="images/6909054d-02a2-426a-931c-2dfece060c33.jpg"
+          alt="Trattamento manuale">
+
+        <div class="service-content">
+          <div class="service-icon">⌁</div>
+          <h3>Terapia Manuale</h3>
+          <p>
+            Tecniche manuali specifiche utilizzate nell'ambito
+            del trattamento fisioterapico per integrare il sistema fasciale,
+            il sistema muscolo scheletrico e il sistema viscerale.
+          </p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="images/7d0044dd-e296-4fcd-a42a-9709790f7924.jpg"
+          alt="Ambiente dedicato al trattamento">
+
+        <div class="service-content">
+          <div class="service-icon">✺</div>
+          <h3>Terapia craniosacrale</h3>
+          <p>
+            Un approccio manuale osteopatico caratterizzato da un contatto
+            delicato e da tecniche specifiche per trattare la connessione
+            tra la sfera cranica, la colonna vertebrale e l'osso sacro.
+          </p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="images/Via Val Melaina incrocio via Monte Cervialto (foto google maps).jpg"
+          alt="Assistenza sanitaria">
+
+        <div class="service-content">
+          <div class="service-icon">⌂</div>
+          <h3>Riabilitazione domiciliare</h3>
+          <p>
+            Trattamenti fisioterapici direttamente a domicilio,
+            pensati per chi ha difficoltà a raggiungere uno studio
+            o necessita di un percorso riabilitativo nel proprio
+            ambiente quotidiano. Gli interventi vengono
+            personalizzati in base alle condizioni funzionali
+            e agli obiettivi del paziente.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="chi-sono">
+  <div class="container about-grid">
+
+    <div class="about-photo">
+      <img src="images/img mat.jpg"
+        alt="Professionista sanitario">
+    </div>
+
+    <div>
+      <div class="eyebrow">Il professionista</div>
+      <h2 class="section-title">Matteo Bottero</h2>
+
+      <p class="description">
+        Sono un fisioterapista classe 1997 nato a cresciuto a Roma.
+
+        Dopo essermi laureato con 110 e lode all'Università
+        La Sapienza di Roma, mi sono formato in Rieducazione
+        Posturale secondo il metodo Mézières e successivamente
+        in Terapia Manuale, approfondendo gli studi con il
+        Barral Institute e la Scuola Marcel Bienfait.
+
+        Attualmente sono studente di osteopatia presso
+        l'ICOMM di Roma.
+      </p>
+  </div>
+</section>
+
+<section id="percorso">
+  <div class="container">
+
+    <div class="eyebrow">Un percorso personalizzato</div>
+    <h2 class="section-title">Al centro, la persona.</h2>
+
+    <p class="description">
+      Ogni trattamento nasce da un'attenta valutazione
+      e da un confronto con il paziente.
+      L'obiettivo è costruire un percorso condiviso,
+      adattato alle necessità e ai progressi individuali.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01 · ASCOLTO</div>
+        <h3>Conoscere la situazione</h3>
+        <p>
+          Il primo momento è dedicato all'ascolto del paziente,
+          alla raccolta della storia clinica e alla comprensione
+          delle difficoltà, delle esigenze e degli obiettivi.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02 · VALUTAZIONE</div>
+        <h3>Definire il percorso</h3>
+        <p>
+          Attraverso una valutazione funzionale vengono
+          individuate le principali problematiche e definite
+          le strategie terapeutiche più appropriate,
+          con obiettivi realistici e individualizzati.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03 · TRATTAMENTO</div>
+        <h3>Recuperare il movimento</h3>
+        <p>
+          Il percorso prosegue attraverso trattamenti manuali,
+          esercizi attivi e indicazioni per gestire al meglio
+          la propria condizione in autonomia.
+          I progressi vengono monitorati nel tempo
+          per adattare il programma alle necessità
+          della persona.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="container">
+
+    <div class="eyebrow">Inizia da qui</div>
+    <h2>Hai bisogno di informazioni?</h2>
+
+    <p>
+      Per conoscere disponibilità, modalità di visita
+      e servizi, contattami ai recapiti qui sotto.
+    </p>
+
+    <a href="tel:+393358282686" class="btn">
+      CHIAMA PER INFORMAZIONI
+    </a>
+
+    <p style="margin-top:20px;font-size:13px">
+      Recapito telefonico:
+      <a href="tel:+393358282686">+39 335 832 82686</a>
+      <br>
+      Email:
+      <a href="mailto:matteo.bottero23@gmail.com">
+        matteo.bottero23@gmail.com
+      </a>
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-content">
+    <span>© 2026 Matteo Bottero · Fisioterapista</span>
+    <span>Roma · Nuovo Salario</span>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("active");
+  menuToggle.textContent = open ? "×" : "☰";
+  menuToggle.setAttribute("aria-expanded", open);
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+</script>
+
+</body>
+</html>

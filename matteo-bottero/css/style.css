@@ -1,0 +1,679 @@
+
+:root {
+  --navy: #102A43;
+  --celeste: #CAEBFF;
+  --bianco: #FFFFFF;
+  --grigio: #607589;
+  --sfondo: #F3F9FC;
+  --accento: #659cbd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1100px;
+  width: 90%;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(255,255,255,.97);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e9f0f5;
+  box-shadow: 0 3px 15px rgba(16,42,67,.04);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  flex-shrink: 0;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #779bb4;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  transition: color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accento);
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: .25s;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.whatsapp-icon {
+  color: #25D366;
+}
+
+.instagram-icon {
+  color: #C13584;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* PULSANTI */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  transition: .25s;
+  text-align: center;
+}
+
+.btn:hover {
+  background: #294d6a;
+  transform: translateY(-2px);
+}
+
+/* SEZIONI */
+
+section {
+  padding: 85px 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: #5684a1;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 36px;
+  margin: 12px 0 18px;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--grigio);
+  max-width: 750px;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.page-hero {
+  background: linear-gradient(120deg, #f2faff, var(--celeste));
+  padding: 75px 0;
+}
+
+.page-hero h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.page-hero p {
+  color: var(--grigio);
+  max-width: 650px;
+}
+
+/* HOME */
+
+.hero {
+  background: linear-gradient(120deg, #f2faff, var(--celeste));
+  padding: 90px 0;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 480px;
+  color: var(--grigio);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.hero-image {
+  height: 420px;
+  border-radius: 190px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(16,42,67,.12);
+  background: #dceef8;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CARDS */
+
+.services-grid,
+.pathologies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.service-card {
+  border: 1px solid #e5edf3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  transition: .25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover,
+.pathology-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #102a4315;
+}
+
+.service-card > img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.service-content {
+  padding: 25px;
+  flex: 1;
+}
+
+.service-icon,
+.pathology-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--celeste);
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+.service-card h3,
+.pathology-card h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.service-card p,
+.pathology-card p {
+  font-size: 13px;
+  color: var(--grigio);
+}
+
+/* CHI SONO */
+
+.about {
+  background: var(--sfondo);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-photo {
+  height: 460px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.qualification {
+  background: white;
+  padding: 20px;
+  margin-top: 25px;
+  border-left: 4px solid #8bc9ec;
+  font-size: 14px;
+  color: var(--grigio);
+}
+
+/* PATOLOGIE */
+
+.pathology-card {
+  padding: 25px;
+  border: 1px solid #e5edf3;
+  border-radius: 10px;
+  background: white;
+  transition: .25s;
+}
+
+/* APPROCCIO */
+
+.approach {
+  background: var(--sfondo);
+}
+
+.approach-text {
+  max-width: 850px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--grigio);
+  margin-top: 25px;
+}
+
+.approach-text p {
+  margin-bottom: 16px;
+}
+
+/* PERCORSO */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.step {
+  border-top: 3px solid var(--celeste);
+  padding-top: 20px;
+}
+
+.step-number {
+  color: var(--accento);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.step h3 {
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.step p {
+  color: var(--grigio);
+  font-size: 13px;
+}
+
+/* DOMICILIO */
+
+.home-therapy {
+  background: linear-gradient(120deg, #f2faff, #caebff);
+  padding: 65px 0;
+}
+
+.home-therapy-content {
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.home-therapy-icon {
+  width: 65px;
+  height: 65px;
+  background: var(--navy);
+  color: white;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.home-therapy p {
+  color: var(--grigio);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* CONTATTI */
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact .eyebrow {
+  color: var(--celeste);
+}
+
+.contact h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.contact > .container > p {
+  color: #d1e2ee;
+  max-width: 550px;
+  margin: 0 auto 28px;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 30px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.contact-map {
+  min-height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border: 0;
+}
+
+.contact-info-card {
+  background: white;
+  color: var(--navy);
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: var(--celeste);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-info-item h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.contact-info-item p,
+.contact-info-item a {
+  color: var(--grigio);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 0;
+  font-size: 12px;
+  color: var(--grigio);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .nav-links {
+    gap: 15px;
+    font-size: 12px;
+  }
+
+  .hero-content {
+    gap: 30px;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+
+  .services-grid,
+  .pathologies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .navbar {
+    min-height: 72px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .logo small {
+    font-size: 8px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 25px;
+    gap: 22px;
+    font-size: 14px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .social-icons {
+    margin-left: auto;
+    gap: 7px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .hero {
+    padding: 55px 0;
+  }
+
+  .hero-content,
+  .about-grid,
+  .steps,
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    text-align: center;
+    gap: 35px;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    width: 90%;
+    max-width: 430px;
+    margin: auto;
+    border-radius: 150px 150px 12px 12px;
+  }
+
+  .services-grid,
+  .pathologies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    gap: 30px;
+  }
+
+  .about-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-therapy-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact h2 {
+    font-size: 30px;
+  }
+
+  .contact-map,
+  .contact-map iframe {
+    min-height: 300px;
+  }
+
+  .contact-info-card {
+    padding: 25px 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
