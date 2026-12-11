@@ -264,6 +264,10 @@ header {
   height: 25px;
 }
 
+.instagram-icon svg {
+  transform: scale(1.2);
+}
+
 .menu-toggle {
   display: none;
   border: 0;
@@ -279,29 +283,45 @@ header {
   position: relative;
   overflow: hidden;
   background: linear-gradient(120deg, #F2FAFF, var(--celeste));
-  padding: 90px 0;
-}
-
-.hero::before {
-  position: absolute;
-  inset: 0;
-  background: url("images/la%20foto.jpg") center 35% / cover no-repeat;
-  content: "";
-  opacity: .16;
-  pointer-events: none;
-  transform: scaleX(-1);
+  display: flex;
+  align-items: center;
+  min-height: 640px;
+  padding: 70px 0;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
 }
 
-.hero-content > div {
+.hero-content > div:first-child {
+  position: relative;
+  z-index: 1;
   max-width: min(700px, 55vw);
+}
+
+.hero-portrait {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(54%, 680px);
+  overflow: hidden;
+  opacity: .3;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+  mask-image: linear-gradient(to right, transparent, #000 35%);
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  transform: scale(1.3);
 }
 
 h1 {
@@ -310,15 +330,21 @@ h1 {
   line-height: 1.08;
 }
 
+.hero h1 {
+  max-width: 620px;
+  text-wrap: balance;
+}
+
 .hero h1 span {
   color: var(--accento);
 }
 
 .hero p {
-  max-width: none;
+  max-width: 620px;
   margin-bottom: 28px;
   color: var(--grigio);
   font-size: 16px;
+  text-wrap: pretty;
 }
 
 /* CHI SONO */
@@ -734,26 +760,39 @@ footer {
   }
 
   .hero {
-    padding: 55px 0;
+    min-height: 0;
+    padding: 50px 0;
   }
 
   .hero-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
   }
 
-  .hero-content > div {
-    max-width: 100%;
+  .hero-content > div:first-child {
+    max-width: 58%;
+  }
+
+  .hero-portrait {
+    width: 54%;
+    opacity: .16;
   }
 
   .hero p {
-    margin-right: auto;
-    margin-left: auto;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .desktop-break {
+    display: none;
   }
 
   h1 {
-    font-size: clamp(38px, 10vw, 48px);
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .hero h1 {
+    text-wrap: wrap;
   }
 
   .section-title {
@@ -955,8 +994,12 @@ footer {
 
       <p>
         Dall'ascolto al trattamento, cercando il giusto percorso
-        per restituirti il tuo benessere.
+        <br class="desktop-break">per restituirti il tuo benessere.
       </p>
+    </div>
+
+    <div class="hero-portrait">
+      <img src="images/ritratto2.jpeg" alt="Ritratto del fisioterapista">
     </div>
 
   </div>
